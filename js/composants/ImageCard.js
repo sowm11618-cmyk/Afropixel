@@ -1,4 +1,4 @@
-import { Component } from "../core/Component.js";
+import { Component } from "../core/Components.js";
 
 export class ImageCard extends Component {
     constructor(props) {
@@ -35,7 +35,7 @@ export class ImageCard extends Component {
             const bouton = event.target.closest("[data-action]");
 
             if (bouton === null) {
-                return;                      // clic à côté d'un bouton
+                return;
             }
 
             if (bouton.dataset.action === "ajouter") {

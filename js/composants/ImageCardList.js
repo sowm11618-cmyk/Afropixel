@@ -1,4 +1,4 @@
-import { Component } from "../core/Component.js";
+import { Component } from "../core/Components.js";
 import { ImageCard } from "./ImageCard.js";
 
 export class ImageCardList extends Component {
