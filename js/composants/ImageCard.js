@@ -3,7 +3,6 @@ import { Component } from "../core/Components.js";
 export class ImageCard extends Component {
     constructor(props) {
         super(props);
-        // props = { image, quantity, onChange }
         this.state = { quantity: props.quantity ?? 0 };
     }
 
@@ -23,8 +22,7 @@ export class ImageCard extends Component {
             </article>
         `;
     }
-
-    // Change la quantité, puis prévient le parent
+    
     changer(nouvelleQuantite) {
         this.setState({ quantity: nouvelleQuantite });
         this.props.onChange(this.props.image.id, nouvelleQuantite);

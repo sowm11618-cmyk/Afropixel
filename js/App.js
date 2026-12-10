@@ -4,20 +4,17 @@ import { ImageCardList } from "./composants/ImageCardList.js";
 export class App extends Component {
     constructor(props) {
         super(props);
-        // props = { images }
 
-        this.state = { panier: {} };   // { id de l'image : quantité }
+        this.state = { panier: {} };
 
-        // La liste est créée UNE SEULE FOIS
         this.liste = new ImageCardList({
             images: this.props.images,
             onChange: (id, quantite) => this.changerQuantite(id, quantite)
         });
     }
 
-    // Appelée par une carte (via la liste) quand sa quantité change
     changerQuantite(id, quantite) {
-        const panier = { ...this.state.panier };   // copie du panier
+        const panier = { ...this.state.panier };
         panier[id] = quantite;
         this.setState({ panier: panier });
     }
@@ -56,8 +53,7 @@ export class App extends Component {
             </div>
         `;
     }
-
-    // Après chaque dessin, on remet la liste à son emplacement
+    
     bindEvents(element) {
         const emplacement = element.querySelector(".emplacement_liste");
         this.liste.mount(emplacement);
