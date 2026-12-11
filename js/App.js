@@ -24,6 +24,7 @@ export class App extends Component {
                 <header>
                     <h1>AFRO PIXEL</h1>
                     <h2>LA RÉFÉRENCE DANS LA VENTE D'IMAGES DE QUALITÉ</h2>
+                    <img class="logo" src="./images/cart-logo.png" alt="Logo">
                 </header>
                 <hr>
                 <hr>

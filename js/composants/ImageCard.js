@@ -5,10 +5,8 @@ export class ImageCard extends Component {
         super(props);
         this.state = { quantity: props.quantity ?? 0 };
     }
-
     template() {
         const { image } = this.props;
-
         return `
             <article class="forme_carte_produit">
                 <img class="image_produit" src="${image.url}" alt="${image.nom}">
