@@ -82,3 +82,25 @@
     border-top: 2px solid #b08a3e;
     text-align: right;
 }
+.ligne_panier {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.ligne_panier img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.infos_ligne {
+    flex: 1;
+}
+
+.infos_ligne p {
+    margin: 4px 0;
+}

@@ -11,11 +11,6 @@ export class App extends Component {
             panier: {},          // { id de l'image : quantité }
             vue: "produits"      // "produits" ou "panier"
         };
-
-        this.liste = new ImageCardList({
-            images: this.props.images,
-            onChange: (id, quantite) => this.changerQuantite(id, quantite)
-        });
     }
 
     changerQuantite(id, quantite) {
@@ -36,15 +31,6 @@ export class App extends Component {
         let total = 0;
         for (const id in this.state.panier) {
             total += this.state.panier[id];
-        }
-        return total;
-    }
-
-    montantTotal() {
-        let total = 0;
-        for (const image of this.props.images) {
-            const quantite = this.state.panier[image.id] || 0;
-            total += image.prix * quantite;
         }
         return total;
     }
@@ -81,16 +67,23 @@ export class App extends Component {
     }
 
     bindEvents(element) {
+        const onChange = (id, quantite) => this.changerQuantite(id, quantite);
+
         if (this.state.vue === "panier") {
-            // On crée le composant Panier avec le panier actuel en props
             const pagePanier = new Panier({
                 images: this.props.images,
                 panier: this.state.panier,
+                onChange: onChange,
                 onRetour: () => this.fermerPanier()
             });
             pagePanier.mount(element.querySelector(".emplacement_panier"));
         } else {
-            this.liste.mount(element.querySelector(".emplacement_liste"));
+            const liste = new ImageCardList({
+                images: this.props.images,
+                panier: this.state.panier,
+                onChange: onChange
+            });
+            liste.mount(element.querySelector(".emplacement_liste"));
 
             element.querySelector(".bouton_panier").addEventListener("click", () => {
                 this.ouvrirPanier();
