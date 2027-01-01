@@ -1,7 +1,8 @@
 import { Component } from "../core/Components.js";
+import { LignePanier } from "./LignePanier.js";
 
 export class Panier extends Component {
-    // props = { images, panier, onRetour }
+    // props = { images, panier, onChange, onRetour }
 
     template() {
         const { images, panier } = this.props;
@@ -15,6 +16,12 @@ export class Panier extends Component {
             montant += image.prix * quantite;
         }
 
+        // Si rien n'est choisi, on affiche un message dans la liste
+        let contenuListe = "";
+        if (nombre === 0) {
+            contenuListe = `<p class="panier_vide">Votre panier est vide.</p>`;
+        }
+
         return `
             <section class="page_panier">
                 <div class="entete_panier">
@@ -22,9 +29,7 @@ export class Panier extends Component {
                     <button class="bouton_retour">← Retour aux produits</button>
                 </div>
 
-                <div class="liste_panier">
-                    <p class="panier_vide">Les articles du panier arrivent à l'étape 3.</p>
-                </div>
+                <div class="liste_panier">${contenuListe}</div>
 
                 <div class="total_panier">
                     <p>Nombre d'images : <strong>${nombre}</strong></p>
@@ -35,10 +40,25 @@ export class Panier extends Component {
     }
 
     bindEvents(element) {
-        const bouton = element.querySelector(".bouton_retour");
+        // Une LignePanier pour chaque image dont la quantité est > 0
+        const liste = element.querySelector(".liste_panier");
 
-        bouton.addEventListener("click", () => {
-            this.props.onRetour();     // on prévient App : on revient aux produits
+        for (const image of this.props.images) {
+            const quantite = this.props.panier[image.id] || 0;
+
+            if (quantite > 0) {
+                const ligne = new LignePanier({
+                    image: image,
+                    quantity: quantite,
+                    onChange: this.props.onChange
+                });
+                ligne.mount(liste);
+            }
+        }
+
+        // Bouton de retour
+        element.querySelector(".bouton_retour").addEventListener("click", () => {
+            this.props.onRetour();
         });
     }
 }
